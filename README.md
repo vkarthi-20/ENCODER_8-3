@@ -1,4 +1,5 @@
 ENCODER 8TO3 DATAFLOW Modelling
+
 AIM:
 
 To implement Encoder 8 To 3 in Dataflow Modelling using verilog and validating their functionality using their functional tables
@@ -27,12 +28,25 @@ PROGRAM
 
 Program for Encoder 8 To 3 in Dataflow Modelling and verify its truth table in quartus using Verilog programming.
 ```
-module encoder83 (a0,a1,a2,d0,d1,d2,d3,d4,d5,d6,d7);
-input d0,d1,d2,d3,d4,d5,d6,d7;
-output a0,a1,a2;
-assign a0 = d1|d3|d5|d7;
-assign a1 = d2|d3|d6|d7;
-assign a2 = d4|d5|d6|d7;
+module encoder8to3 (
+    input  [7:0] D,
+    output reg [2:0] Y
+);
+
+always @(*) begin
+    case (D)
+        8'b00000001: Y = 3'b000;
+        8'b00000010: Y = 3'b001;
+        8'b00000100: Y = 3'b010;
+        8'b00001000: Y = 3'b011;
+        8'b00010000: Y = 3'b100;
+        8'b00100000: Y = 3'b101;
+        8'b01000000: Y = 3'b110;
+        8'b10000000: Y = 3'b111;
+        default:     Y = 3'bxxx;
+    endcase
+end
+
 endmodule
 
 ```
@@ -43,8 +57,8 @@ Register Number: 25017522
 RTL: 
 [RTL Viewer.pdf](https://github.com/user-attachments/files/24170307/RTL.Viewer.pdf)
 
-Output:
-<img width="1921" height="1201" alt="image" src="https://github.com/user-attachments/assets/2891effa-c12c-44a0-90dd-de857ce81605" />
+Wave:
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/d275369f-6573-4bee-b52f-ad4b56bc5a52" />
 
 
 RESULT:
