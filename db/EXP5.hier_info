@@ -1,0 +1,14 @@
+|EXP5
+D[0] => Decoder0.IN7
+D[1] => Decoder0.IN6
+D[2] => Decoder0.IN5
+D[3] => Decoder0.IN4
+D[4] => Decoder0.IN3
+D[5] => Decoder0.IN2
+D[6] => Decoder0.IN1
+D[7] => Decoder0.IN0
+Y[0] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+Y[1] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+Y[2] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+
+
